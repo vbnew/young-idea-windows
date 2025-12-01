@@ -3,7 +3,7 @@
 // import viteLogo from '/electron-vite.animate.svg';
 import './App.css';
 import RouterConfig from './router';
-import { BrowserRouter as Router } from 'react-router-dom';
+import { HashRouter as Router } from 'react-router-dom';
 
 function App() {
   // const [count, setCount] = useState(0);

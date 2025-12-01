@@ -33,7 +33,7 @@ const Home = () => {
       ),
     },
     {
-      id: 'id-gen',
+      id: 'idCard',
       title: '身份证生成',
       desc: '随机生成测试用证件号',
       icon: <CreditCard className="w-6 h-6 text-blue-500" />,
@@ -47,7 +47,7 @@ const Home = () => {
       ),
     },
     {
-      id: 'id-gen',
+      id: 'phone',
       title: '手机号码生成',
       desc: '随机生成测试用证件号',
       icon: <NotebookTabs className="w-6 h-6 text-blue-500" />,
