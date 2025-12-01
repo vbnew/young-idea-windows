@@ -1,0 +1,13 @@
+{
+  "editor.formatOnSave": true,  // 启用保存时自动格式化
+  "editor.defaultFormatter": "esbenp.prettier-vscode",  // 设置 Prettier 为默认格式化工具
+  "files.autoSave": "onWindowChange",  // 自动保存文件
+  "editor.tabSize": 2,  // 使用 2 个空格缩进
+  "editor.insertSpaces": true,  // 使用空格代替 tab 键
+  "prettier.singleQuote": true,  // 使用单引号
+  "prettier.semi": true,  // 结尾加分号
+  "prettier.trailingComma": "es5",  // 逗号在数组和对象的最后一项
+  "prettier.printWidth": 80,  // 设置每行最大字符数
+  "eslint.format.enable": true,  // 启用 ESLint 格式化
+  "eslint.validate": ["javascript", "typescript", "javascriptreact", "typescriptreact"]  // 开启 ESLint 校验
+}
