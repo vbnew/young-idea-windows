@@ -15,7 +15,8 @@ export default defineConfig({
       primary: '#1E90FF',
       success: '#4CAF50',
       danger: '#F44336',
-      wrap: '#eedec1ff',
+      wrap: '#F8FAFC',
+      white: '#FFFFFF',
     },
   },
   rules: [

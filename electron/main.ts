@@ -26,6 +26,7 @@ export const RENDERER_DIST = path.join(process.env.APP_ROOT, 'dist')
 
 process.env.VITE_PUBLIC = VITE_DEV_SERVER_URL ? path.join(process.env.APP_ROOT, 'public') : RENDERER_DIST
 
+
 let win: BrowserWindow | null
 const ipcMainHandlers: IpcMainHandlers = {
   'pdf-to-word': async (event, pdfPath: string) => {
@@ -37,6 +38,8 @@ const ipcMainHandlers: IpcMainHandlers = {
     console.log(`Conversion Result: ${result}`);
   }
 };
+
+
 function createWindow() {
   win = new BrowserWindow({
     icon: path.join(process.env.VITE_PUBLIC, 'electron-vite.svg'),
@@ -54,7 +57,7 @@ function createWindow() {
 
   // 注册处理函数
   Object.entries(ipcMainHandlers).forEach(([channel, handler]) => {
-    ipcMain.on(channel as any, handler);
+    ipcMain.on(channel as string, handler);
   });
   if (VITE_DEV_SERVER_URL) {
     win.loadURL(VITE_DEV_SERVER_URL)

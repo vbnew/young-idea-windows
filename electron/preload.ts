@@ -17,16 +17,8 @@ contextBridge.exposeInMainWorld('ipcRenderer', {
   invoke(...args: Parameters<typeof ipcRenderer.invoke>) {
     const [channel, ...omit] = args
     return ipcRenderer.invoke(channel, ...omit)
-  },
-  sendMessage: (channel: string, data: any) => {
-    ipcRenderer.send(channel, data);
-  },
-  receiveMessage: (channel: string, callback: (data: any) => void) => {
-    ipcRenderer.on(channel, (event, data) => callback(data));
   }
 
   // You can expose other APTs you need here.
   // ...
 })
-
-console.log('preload loaded');

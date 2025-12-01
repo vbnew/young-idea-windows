@@ -1,69 +1,51 @@
-import { dialog, app, BrowserWindow, ipcMain } from "electron";
-import { fileURLToPath } from "node:url";
-import path from "node:path";
-const openFileDialog = async () => {
-  const result = await dialog.showOpenDialog({
+import { dialog as d, app as t, BrowserWindow as r, ipcMain as f } from "electron";
+import { fileURLToPath as R } from "node:url";
+import n from "node:path";
+const v = async () => {
+  const e = await d.showOpenDialog({
     properties: ["openFile"]
   });
-  console.log(result);
-  if (!result.canceled) {
-    return result.filePaths[0];
-  }
-};
-const __dirname$1 = path.dirname(fileURLToPath(import.meta.url));
-process.env.APP_ROOT = path.join(__dirname$1, "..");
-const VITE_DEV_SERVER_URL = process.env["VITE_DEV_SERVER_URL"];
-const MAIN_DIST = path.join(process.env.APP_ROOT, "dist-electron");
-const RENDERER_DIST = path.join(process.env.APP_ROOT, "dist");
-process.env.VITE_PUBLIC = VITE_DEV_SERVER_URL ? path.join(process.env.APP_ROOT, "public") : RENDERER_DIST;
-let win;
-const ipcMainHandlers = {
-  "pdf-to-word": async (event, pdfPath) => {
-    const path2 = await openFileDialog();
-    console.log(`Converting PDF at: ${pdfPath}`, path2);
-    event.reply("conversion-result", "Conversion successful!");
+  if (console.log(e), !e.canceled)
+    return e.filePaths[0];
+}, l = n.dirname(R(import.meta.url));
+process.env.APP_ROOT = n.join(l, "..");
+const i = process.env.VITE_DEV_SERVER_URL, P = n.join(process.env.APP_ROOT, "dist-electron"), c = n.join(process.env.APP_ROOT, "dist");
+process.env.VITE_PUBLIC = i ? n.join(process.env.APP_ROOT, "public") : c;
+let o;
+const w = {
+  "pdf-to-word": async (e, s) => {
+    const p = await v();
+    console.log(`Converting PDF at: ${s}`, p), e.reply("conversion-result", "Conversion successful!");
   },
-  "conversion-result": (event, result) => {
-    console.log(`Conversion Result: ${result}`);
+  "conversion-result": (e, s) => {
+    console.log(`Conversion Result: ${s}`);
   }
 };
-function createWindow() {
-  win = new BrowserWindow({
-    icon: path.join(process.env.VITE_PUBLIC, "electron-vite.svg"),
+function a() {
+  o = new r({
+    icon: n.join(process.env.VITE_PUBLIC, "electron-vite.svg"),
     webPreferences: {
-      nodeIntegration: false,
+      nodeIntegration: !1,
       // 禁用 Node.js 集成
-      contextIsolation: true,
+      contextIsolation: !0,
       // 启用上下文隔离
-      preload: path.join(__dirname$1, "preload.mjs")
+      preload: n.join(l, "preload.mjs")
     }
-  });
-  win.webContents.on("did-finish-load", () => {
-    win == null ? void 0 : win.webContents.send("main-process-message", (/* @__PURE__ */ new Date()).toLocaleString());
-  });
-  Object.entries(ipcMainHandlers).forEach(([channel, handler]) => {
-    ipcMain.on(channel, handler);
-  });
-  if (VITE_DEV_SERVER_URL) {
-    win.loadURL(VITE_DEV_SERVER_URL);
-  } else {
-    win.loadFile(path.join(RENDERER_DIST, "index.html"));
-  }
+  }), o.webContents.on("did-finish-load", () => {
+    o == null || o.webContents.send("main-process-message", (/* @__PURE__ */ new Date()).toLocaleString());
+  }), Object.entries(w).forEach(([e, s]) => {
+    f.on(e, s);
+  }), i ? o.loadURL(i) : o.loadFile(n.join(c, "index.html"));
 }
-app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") {
-    app.quit();
-    win = null;
-  }
+t.on("window-all-closed", () => {
+  process.platform !== "darwin" && (t.quit(), o = null);
 });
-app.on("activate", () => {
-  if (BrowserWindow.getAllWindows().length === 0) {
-    createWindow();
-  }
+t.on("activate", () => {
+  r.getAllWindows().length === 0 && a();
 });
-app.whenReady().then(createWindow);
+t.whenReady().then(a);
 export {
-  MAIN_DIST,
-  RENDERER_DIST,
-  VITE_DEV_SERVER_URL
+  P as MAIN_DIST,
+  c as RENDERER_DIST,
+  i as VITE_DEV_SERVER_URL
 };
